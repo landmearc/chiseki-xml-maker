@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyInstaller（exe は GitHub の Releases で配る）
+build/
+dist/
+*.spec
+
+# 作業用（お客様のデータを入れない）
+*.chiseki.json
+work/
+private/
