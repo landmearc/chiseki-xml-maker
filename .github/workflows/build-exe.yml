@@ -1,0 +1,39 @@
+name: Windows exe を作る
+
+on:
+  workflow_dispatch:          # Actions タブの「Run workflow」で手動実行
+  release:
+    types: [published]        # Release を公開すると exe を作って添付
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ライブラリを入れる
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: exe を作る
+        run: pyinstaller --noconfirm --onefile --windowed --name ChisekiXMLMaker --add-data "chiseki\xsd;xsd" --collect-all ezdxf --collect-all pymupdf chiseki\app.py
+
+      - name: ダウンロード用に保存（Actions の実行結果の Artifacts）
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChisekiXMLMaker
+          path: dist/ChisekiXMLMaker.exe
+
+      - name: Release に添付
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ChisekiXMLMaker.exe
