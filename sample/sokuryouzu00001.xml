@@ -1,0 +1,831 @@
+<?xml version='1.0' encoding='utf-8'?>
+<土地所在図-地積測量図 xmlns="http://www.moj.go.jp/MINJI/tizuzumen">
+ <version>ver1.0</version>
+ <図面種別>地積測量図</図面種別>
+ <地番>123番1、123番5</地番>
+ <土地の所在>甲府市中央一丁目</土地の所在>
+ <作成者>土地家屋調査士　山梨　太郎</作成者>
+ <作成の年月日>
+  <元号>令和</元号>
+  <年>8</年>
+  <月>12</月>
+  <日>2</日>
+ </作成の年月日>
+ <申請人>甲府　花子</申請人>
+ <地積測量図情報>
+  <地図 id="MAP1">
+   <座標系>公共座標8系</座標系>
+   <測量年月日>
+    <元号>令和</元号>
+    <年>8</年>
+    <月>11</月>
+    <日>20</日>
+   </測量年月日>
+   <空間属性>
+    <GM_Point id="GP1">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37700.000</X>
+       <Y>6300.000</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP2">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37700.512</X>
+       <Y>6318.247</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP3">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37710.600</X>
+       <Y>6318.560</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP4">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37711.100</X>
+       <Y>6300.320</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP5">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37721.884</X>
+       <Y>6318.903</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP6">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37722.401</X>
+       <Y>6300.689</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP7">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37700.448</X>
+       <Y>6319.996</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP8">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37721.927</X>
+       <Y>6320.652</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP9">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37698.250</X>
+       <Y>6300.025</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GP10">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37699.956</X>
+       <Y>6298.251</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GK1">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37650.234</X>
+       <Y>6250.876</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GK2">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37780.112</X>
+       <Y>6360.554</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GK3">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37690.441</X>
+       <Y>6390.210</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Point id="GK4">
+     <GM_Point.position>
+      <DirectPosition>
+       <X>-37698.512</X>
+       <Y>6299.204</Y>
+      </DirectPosition>
+     </GM_Point.position>
+    </GM_Point>
+    <GM_Curve id="GC1">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC1" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP1" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP2" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC2">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC2" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP2" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP3" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC3">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC3" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP3" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP4" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC4">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC4" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP4" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP1" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_OrientableCurve id="OC5">
+     <GM_OrientablePrimitive.orientation>-</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC3" />
+    </GM_OrientableCurve>
+    <GM_Curve id="GC6">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC6" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP3" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP5" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC7">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC7" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP5" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP6" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC8">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC8" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP6" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP4" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC9">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC9" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP2" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP7" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC10">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC10" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP5" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP8" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_OrientableCurve id="OC11">
+     <GM_OrientablePrimitive.orientation>-</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC6" />
+    </GM_OrientableCurve>
+    <GM_OrientableCurve id="OC12">
+     <GM_OrientablePrimitive.orientation>-</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC2" />
+    </GM_OrientableCurve>
+    <GM_Curve id="GC13">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC13" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP1" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP9" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Curve id="GC14">
+     <GM_OrientablePrimitive.orientation>+</GM_OrientablePrimitive.orientation>
+     <GM_OrientablePrimitive.primitive idref="GC14" />
+     <GM_Curve.segment>
+      <GM_LineString>
+       <GM_LineString.controlPoint>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP1" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+        <GM_PointArray.column>
+         <GM_Position.indirect>
+          <GM_PointRef.point idref="GP10" />
+         </GM_Position.indirect>
+        </GM_PointArray.column>
+       </GM_LineString.controlPoint>
+      </GM_LineString>
+     </GM_Curve.segment>
+    </GM_Curve>
+    <GM_Surface id="GS1">
+     <GM_Surface.patch>
+      <GM_Polygon>
+       <GM_Polygon.boundary>
+        <GM_SurfaceBoundary>
+         <GM_SurfaceBoundary.exterior>
+          <GM_Ring>
+           <GM_CompositeCurve.generator idref="GC1" />
+           <GM_CompositeCurve.generator idref="GC2" />
+           <GM_CompositeCurve.generator idref="GC3" />
+           <GM_CompositeCurve.generator idref="GC4" />
+          </GM_Ring>
+         </GM_SurfaceBoundary.exterior>
+        </GM_SurfaceBoundary>
+       </GM_Polygon.boundary>
+      </GM_Polygon>
+     </GM_Surface.patch>
+    </GM_Surface>
+    <GM_Surface id="GS2">
+     <GM_Surface.patch>
+      <GM_Polygon>
+       <GM_Polygon.boundary>
+        <GM_SurfaceBoundary>
+         <GM_SurfaceBoundary.exterior>
+          <GM_Ring>
+           <GM_CompositeCurve.generator idref="OC5" />
+           <GM_CompositeCurve.generator idref="GC6" />
+           <GM_CompositeCurve.generator idref="GC7" />
+           <GM_CompositeCurve.generator idref="GC8" />
+          </GM_Ring>
+         </GM_SurfaceBoundary.exterior>
+        </GM_SurfaceBoundary>
+       </GM_Polygon.boundary>
+      </GM_Polygon>
+     </GM_Surface.patch>
+    </GM_Surface>
+   </空間属性>
+   <主題属性>
+    <基本三角点等 id="KJ1">
+     <名称>T-101</名称>
+     <形状 idref="GK1" />
+     <基本三角点等種別>公共基準点</基本三角点等種別>
+     <測地系>世界</測地系>
+     <座標変換>無</座標変換>
+     <標識>金属標</標識>
+     <備考>3級</備考>
+    </基本三角点等>
+    <基本三角点等 id="KJ2">
+     <名称>T-102</名称>
+     <形状 idref="GK2" />
+     <基本三角点等種別>公共基準点</基本三角点等種別>
+     <測地系>世界</測地系>
+     <座標変換>無</座標変換>
+     <標識>金属標</標識>
+     <備考>3級</備考>
+    </基本三角点等>
+    <基本三角点等 id="KJ3">
+     <名称>T-103</名称>
+     <形状 idref="GK3" />
+     <基本三角点等種別>公共基準点</基本三角点等種別>
+     <測地系>世界</測地系>
+     <座標変換>無</座標変換>
+     <標識>金属標</標識>
+     <備考>4級</備考>
+    </基本三角点等>
+    <恒久的地物 id="KB1">
+     <名称>ブロック角A</名称>
+     <形状 idref="GK4" />
+     <標識>刻印標</標識>
+    </恒久的地物>
+    <筆界点 id="HP1">
+     <名称>K1</名称>
+     <形状 idref="GP1" />
+     <境界標種別>コンクリート標</境界標種別>
+     <座標値種別>実測値</座標値種別>
+     <備考>コンクリート杭</備考>
+    </筆界点>
+    <筆界点 id="HP2">
+     <名称>K2</名称>
+     <形状 idref="GP2" />
+     <境界標種別>金属標</境界標種別>
+     <座標値種別>実測値</座標値種別>
+     <備考>金属鋲</備考>
+    </筆界点>
+    <筆界点 id="HP3">
+     <名称>K5</名称>
+     <形状 idref="GP3" />
+     <境界標種別>金属プレート標</境界標種別>
+     <座標値種別>実測値</座標値種別>
+     <備考>金属プレート</備考>
+    </筆界点>
+    <筆界点 id="HP4">
+     <名称>K6</名称>
+     <形状 idref="GP4" />
+     <境界標種別>金属標</境界標種別>
+     <座標値種別>実測値</座標値種別>
+     <備考>金属鋲</備考>
+    </筆界点>
+    <筆界点 id="HP5">
+     <名称>K3</名称>
+     <形状 idref="GP5" />
+     <境界標種別>プラスチック標</境界標種別>
+     <座標値種別>実測値</座標値種別>
+     <備考>プラスチック杭</備考>
+    </筆界点>
+    <筆界点 id="HP6">
+     <名称>K4</名称>
+     <形状 idref="GP6" />
+     <境界標種別>コンクリート標</境界標種別>
+     <座標値種別>実測値</座標値種別>
+     <備考>コンクリート杭</備考>
+    </筆界点>
+    <筆界線 id="HL1">
+     <形状 idref="GC1" />
+     <点間距離>18.25</点間距離>
+     <筆界線種別>既存</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL2">
+     <形状 idref="GC2" />
+     <点間距離>10.09</点間距離>
+     <筆界線種別>既存</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL3">
+     <形状 idref="GC3" />
+     <点間距離>18.25</点間距離>
+     <筆界線種別>新規</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL4">
+     <形状 idref="GC4" />
+     <点間距離>11.10</点間距離>
+     <筆界線種別>既存</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL5">
+     <形状 idref="OC5" />
+     <点間距離>18.25</点間距離>
+     <筆界線種別>新規</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL6">
+     <形状 idref="GC6" />
+     <点間距離>11.29</点間距離>
+     <筆界線種別>既存</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL7">
+     <形状 idref="GC7" />
+     <点間距離>18.22</点間距離>
+     <筆界線種別>既存</筆界線種別>
+    </筆界線>
+    <筆界線 id="HL8">
+     <形状 idref="GC8" />
+     <点間距離>11.31</点間距離>
+     <筆界線種別>既存</筆界線種別>
+    </筆界線>
+    <当該筆 id="TF1">
+     <面形状 idref="GS1" />
+     <符号>①</符号>
+     <地番>123-1</地番>
+     <面積>193.269740</面積>
+     <地積>193.26</地積>
+     <座標法>
+      <計算方法>直角座標法（横）</計算方法>
+      <倍面積>386.539480</倍面積>
+     </座標法>
+    </当該筆>
+    <当該筆 id="TF2">
+     <面形状 idref="GS2" />
+     <符号>②</符号>
+     <地番>123-5</地番>
+     <面積>206.0094235</面積>
+     <地積>206.00</地積>
+     <座標法>
+      <計算方法>直角座標法（横）</計算方法>
+      <倍面積>412.018847</倍面積>
+     </座標法>
+    </当該筆>
+    <隣接筆等 id="RN1">
+     <線形状 idref="GC9" />
+     <線形状 idref="GC10" />
+     <線形状 idref="OC11" />
+     <線形状 idref="OC12" />
+     <地番>124</地番>
+    </隣接筆等>
+    <隣接筆等 id="RN2">
+     <線形状 idref="GC8" />
+     <線形状 idref="GC4" />
+     <地番>道路</地番>
+    </隣接筆等>
+    <隣接筆等 id="RN3">
+     <線形状 idref="GC13" />
+     <地番>122-1</地番>
+    </隣接筆等>
+    <隣接筆等 id="RN4">
+     <線形状 idref="GC14" />
+     <地番>121</地番>
+    </隣接筆等>
+   </主題属性>
+  </地図>
+  <グループ図形 id="GRP1">
+   <筆界点文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界点参照 idref="HP1" />
+    <文字列配置基点X座標>-37699.383</文字列配置基点X座標>
+    <文字列配置基点Y座標>6299.491</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </筆界点文字図形>
+   <筆界点文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界点参照 idref="HP2" />
+    <文字列配置基点X座標>-37699.959</文字列配置基点X座標>
+    <文字列配置基点Y座標>6318.825</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </筆界点文字図形>
+   <筆界点文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界点参照 idref="HP3" />
+    <文字列配置基点X座標>-37710.643</文字列配置基点X座標>
+    <文字列配置基点Y座標>6319.359</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </筆界点文字図形>
+   <筆界点文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界点参照 idref="HP4" />
+    <文字列配置基点X座標>-37711.206</文字列配置基点X座標>
+    <文字列配置基点Y座標>6299.527</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </筆界点文字図形>
+   <筆界点文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界点参照 idref="HP5" />
+    <文字列配置基点X座標>-37722.479</文字列配置基点X座標>
+    <文字列配置基点Y座標>6319.437</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </筆界点文字図形>
+   <筆界点文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界点参照 idref="HP6" />
+    <文字列配置基点X座標>-37723.083</文字列配置基点X座標>
+    <文字列配置基点Y座標>6300.271</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </筆界点文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL1" />
+    <文字列配置基点X座標>-37699.806</文字列配置基点X座標>
+    <文字列配置基点Y座標>6309.136</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>358.393</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL2" />
+    <文字列配置基点X座標>-37705.542</文字列配置基点X座標>
+    <文字列配置基点Y座標>6318.853</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>271.777</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL3" />
+    <文字列配置基点X座標>-37711.300</文字列配置基点X座標>
+    <文字列配置基点Y座標>6309.452</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>1.570</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL4" />
+    <文字列配置基点X座標>-37705.563</文字列配置基点X座標>
+    <文字列配置基点Y座標>6299.710</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>271.651</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL6" />
+    <文字列配置基点X座標>-37716.228</文字列配置基点X座標>
+    <文字列配置基点Y座標>6319.181</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>271.741</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL7" />
+    <文字列配置基点X座標>-37722.592</文字列配置基点X座標>
+    <文字列配置基点Y座標>6309.809</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>1.626</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <点間距離文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆界線参照 idref="HL8" />
+    <文字列配置基点X座標>-37716.765</文字列配置基点X座標>
+    <文字列配置基点Y座標>6300.055</文字列配置基点Y座標>
+    <文字高さ>0.450</文字高さ>
+    <文字列回転角>271.870</文字列回転角>
+    <基点>中中</基点>
+   </点間距離文字図形>
+   <地番文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆参照 idref="TF1" />
+    <文字列配置基点X座標>-37705.554</文字列配置基点X座標>
+    <文字列配置基点Y座標>6309.137</文字列配置基点Y座標>
+    <文字高さ>0.875</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </地番文字図形>
+   <地番文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆参照 idref="TF2" />
+    <文字列配置基点X座標>-37716.495</文字列配置基点X座標>
+    <文字列配置基点Y座標>6309.616</文字列配置基点Y座標>
+    <文字高さ>0.875</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </地番文字図形>
+   <地番文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆参照 idref="RN1" />
+    <文字列配置基点X座標>-37716.181</文字列配置基点X座標>
+    <文字列配置基点Y座標>6320.731</文字列配置基点Y座標>
+    <文字高さ>0.700</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </地番文字図形>
+   <地番文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆参照 idref="RN2" />
+    <文字列配置基点X座標>-37716.816</文字列配置基点X座標>
+    <文字列配置基点Y座標>6298.506</文字列配置基点Y座標>
+    <文字高さ>0.700</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </地番文字図形>
+   <地番文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆参照 idref="RN3" />
+    <文字列配置基点X座標>-37697.486</文字列配置基点X座標>
+    <文字列配置基点Y座標>6299.036</文字列配置基点Y座標>
+    <文字高さ>0.700</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </地番文字図形>
+   <地番文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <筆参照 idref="RN4" />
+    <文字列配置基点X座標>-37703.500</文字列配置基点X座標>
+    <文字列配置基点Y座標>6295.000</文字列配置基点Y座標>
+    <文字高さ>0.700</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>中中</基点>
+   </地番文字図形>
+   <基本三角点等文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <基本三角点等参照 idref="KJ1" />
+    <文字列配置基点X座標>-37649.609</文字列配置基点X座標>
+    <文字列配置基点Y座標>6251.501</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>左下</基点>
+   </基本三角点等文字図形>
+   <基本三角点等文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <基本三角点等参照 idref="KJ2" />
+    <文字列配置基点X座標>-37779.487</文字列配置基点X座標>
+    <文字列配置基点Y座標>6361.179</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>左下</基点>
+   </基本三角点等文字図形>
+   <基本三角点等文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <基本三角点等参照 idref="KJ3" />
+    <文字列配置基点X座標>-37689.816</文字列配置基点X座標>
+    <文字列配置基点Y座標>6390.835</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>左下</基点>
+   </基本三角点等文字図形>
+   <恒久的地物文字図形>
+    <文字フォント>ゴシック</文字フォント>
+    <恒久的地物参照 idref="KB1" />
+    <文字列配置基点X座標>-37698.512</文字列配置基点X座標>
+    <文字列配置基点Y座標>6298.604</文字列配置基点Y座標>
+    <文字高さ>0.550</文字高さ>
+    <文字列回転角>0.000</文字列回転角>
+    <基点>右中</基点>
+   </恒久的地物文字図形>
+   <方位図形>
+    <配置点X座標>-37689.250</配置点X座標>
+    <配置点Y座標>6326.500</配置点Y座標>
+    <回転角>0.000</回転角>
+    <倍率>0.700</倍率>
+   </方位図形>
+  </グループ図形>
+ </地積測量図情報>
+ <用紙-土地所在図-地積測量図>
+  <飾りの表示有無>true</飾りの表示有無>
+  <縮尺分母-右>250</縮尺分母-右>
+  <地図図形ビュー>
+   <複合図形グループ参照 idref="MAP1" />
+   <複合図形グループ参照 idref="GRP1" />
+   <縮尺分母>250</縮尺分母>
+   <回転角>0.000</回転角>
+   <右方向の軸>Y</右方向の軸>
+   <配置位置X座標>-24977</配置位置X座標>
+   <配置位置Y座標>150970</配置位置Y座標>
+   <左下X座標>184</左下X座標>
+   <左下Y座標>26</左下Y座標>
+   <右上X座標>337</右上X座標>
+   <右上Y座標>225</右上Y座標>
+  </地図図形ビュー>
+  <座標系ビュー>
+   <地図参照 idref="MAP1" />
+   <左上X座標>27</左上X座標>
+   <左上Y座標>137</左上Y座標>
+  </座標系ビュー>
+  <座標法ビュー>
+   <当該筆参照 idref="TF1" />
+   <左上X座標>27</左上X座標>
+   <左上Y座標>233</左上Y座標>
+   <開始行点番号>1</開始行点番号>
+   <終了行点番号>5</終了行点番号>
+   <地積の記載の有無>true</地積の記載の有無>
+  </座標法ビュー>
+  <座標法ビュー>
+   <当該筆参照 idref="TF2" />
+   <左上X座標>27</左上X座標>
+   <左上Y座標>185</左上Y座標>
+   <開始行点番号>1</開始行点番号>
+   <終了行点番号>5</終了行点番号>
+   <地積の記載の有無>true</地積の記載の有無>
+  </座標法ビュー>
+  <基本三角点等ビュー>
+   <基本三角点等参照 idref="KJ1" />
+   <基本三角点等参照 idref="KJ2" />
+   <基本三角点等参照 idref="KJ3" />
+   <左上X座標>27</左上X座標>
+   <左上Y座標>125</左上Y座標>
+  </基本三角点等ビュー>
+  <恒久的地物ビュー>
+   <恒久的地物参照 idref="KB1" />
+   <左上X座標>27</左上X座標>
+   <左上Y座標>101</左上Y座標>
+  </恒久的地物ビュー>
+ </用紙-土地所在図-地積測量図>
+</土地所在図-地積測量図>

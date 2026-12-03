@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 土地所在図-地積測量図スキーマ：法務省「電子申請における土地所在図等の作成方式 詳細資料」付録 1.3.1 から転記 -->
+<xs:schema xmlns:zmn="http://www.moj.go.jp/MINJI/tizuzumen" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.moj.go.jp/MINJI/tizuzumen" elementFormDefault="qualified" attributeFormDefault="unqualified">
+ <xs:include schemaLocation="zumenkyoutuu.xsd"/>
+ <xs:element name="土地所在図-地積測量図">
+  <xs:complexType>
+   <xs:sequence>
+    <xs:element name="version" type="xs:string" fixed="ver1.0"/>
+    <xs:element name="図面種別">
+     <xs:simpleType>
+      <xs:restriction base="xs:string">
+       <xs:enumeration value="土地所在図"/>
+       <xs:enumeration value="地積測量図"/>
+       <xs:enumeration value="土地所在図-地積測量図"/>
+      </xs:restriction>
+     </xs:simpleType>
+    </xs:element>
+    <xs:element name="地番" type="xs:string" minOccurs="0"/>
+    <xs:element name="土地の所在" type="xs:string" minOccurs="0"/>
+    <xs:element name="作成者" type="xs:string" minOccurs="0"/>
+    <xs:element name="作成の年月日" type="zmn:年月日" minOccurs="0"/>
+    <xs:element name="申請人" type="xs:string" minOccurs="0"/>
+    <xs:element ref="zmn:土地所在図情報" minOccurs="0"/>
+    <xs:element ref="zmn:地積測量図情報" minOccurs="0"/>
+    <xs:element ref="zmn:用紙-土地所在図-地積測量図" maxOccurs="unbounded"/>
+   </xs:sequence>
+  </xs:complexType>
+ </xs:element>
+ <xs:element name="土地所在図情報" type="zmn:土地所在図情報"/>
+ <xs:element name="地積測量図情報" type="zmn:地積測量図情報"/>
+ <xs:element name="用紙-土地所在図-地積測量図" type="zmn:用紙-土地所在図-地積測量図"/>
+ <xs:complexType name="土地所在図情報">
+  <xs:sequence><xs:element ref="zmn:複合図形グループ" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+ </xs:complexType>
+ <xs:complexType name="地積測量図情報">
+  <xs:sequence><xs:element ref="zmn:複合図形グループ" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+ </xs:complexType>
+ <xs:complexType name="用紙-土地所在図-地積測量図">
+  <xs:sequence>
+   <xs:element name="飾りの表示有無" type="xs:boolean" default="true"/>
+   <xs:element name="縮尺分母-右" minOccurs="0"><xs:simpleType><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/><xs:minInclusive value="1"/><xs:maxInclusive value="99999"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="縮尺分母-左" minOccurs="0"><xs:simpleType><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/><xs:minInclusive value="1"/><xs:maxInclusive value="99999"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element ref="zmn:地図図形ビュー" minOccurs="0" maxOccurs="unbounded"/>
+   <xs:element ref="zmn:座標系ビュー" minOccurs="0" maxOccurs="unbounded"/>
+   <xs:element ref="zmn:求積表ビュー" minOccurs="0" maxOccurs="unbounded"/>
+   <xs:element ref="zmn:基本三角点等ビュー" minOccurs="0" maxOccurs="unbounded"/>
+   <xs:element ref="zmn:恒久的地物ビュー" minOccurs="0" maxOccurs="unbounded"/>
+  </xs:sequence>
+ </xs:complexType>
+</xs:schema>

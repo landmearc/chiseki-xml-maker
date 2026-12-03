@@ -1,0 +1,224 @@
+{
+  "header": {
+    "zumen_shubetsu": "地積測量図",
+    "shozai": "甲府市中央一丁目",
+    "chiban": "123番1、123番5",
+    "sakuseisha": "土地家屋調査士　山梨　太郎",
+    "shinseinin": "甲府　花子",
+    "shinseinin_center": true,
+    "sakusei_date": "2026-12-02",
+    "sokuryo_date": "2026-11-20",
+    "zahyokei": "公共座標8系",
+    "zahyokei_free": "",
+    "scale": 0,
+    "scale_slot": "右",
+    "north_style": "標準",
+    "kyuseki_pos": "1枚目",
+    "map_rot": "0",
+    "chimoku_kubun": "宅地・鉱泉地（1/100㎡未満切捨て）",
+    "dist_digits": 2,
+    "keisan_hoho": "直角座標法（横）",
+    "include_controls_in_view": false,
+    "new_line_for_shared": true,
+    "hige_mm": 7.0,
+    "chiban_style": "ハイフン",
+    "label_mode": "自動",
+    "label_min_h": 1.6,
+    "leader_style": "下線＋矢印",
+    "leader_arrow": 0.3,
+    "henkan_program": "",
+    "henkan_param": ""
+  },
+  "points": [
+    {
+      "name": "K1",
+      "x": "-37700.000",
+      "y": "6300.000",
+      "mark": "コンクリート標",
+      "kind": "実測値",
+      "note": "コンクリート杭",
+      "source": ""
+    },
+    {
+      "name": "K2",
+      "x": "-37700.512",
+      "y": "6318.247",
+      "mark": "金属標",
+      "kind": "実測値",
+      "note": "金属鋲",
+      "source": ""
+    },
+    {
+      "name": "K3",
+      "x": "-37721.884",
+      "y": "6318.903",
+      "mark": "プラスチック標",
+      "kind": "実測値",
+      "note": "プラスチック杭",
+      "source": ""
+    },
+    {
+      "name": "K4",
+      "x": "-37722.401",
+      "y": "6300.689",
+      "mark": "コンクリート標",
+      "kind": "実測値",
+      "note": "コンクリート杭",
+      "source": ""
+    },
+    {
+      "name": "K5",
+      "x": "-37710.600",
+      "y": "6318.560",
+      "mark": "金属プレート標",
+      "kind": "実測値",
+      "note": "金属プレート",
+      "source": ""
+    },
+    {
+      "name": "K6",
+      "x": "-37711.100",
+      "y": "6300.320",
+      "mark": "金属標",
+      "kind": "実測値",
+      "note": "金属鋲",
+      "source": ""
+    },
+    {
+      "name": "N1",
+      "x": "-37699.900",
+      "y": "6335.100",
+      "mark": "",
+      "kind": "実測値",
+      "note": "",
+      "source": ""
+    },
+    {
+      "name": "N2",
+      "x": "-37722.300",
+      "y": "6335.800",
+      "mark": "",
+      "kind": "実測値",
+      "note": "",
+      "source": ""
+    }
+  ],
+  "parcels": [
+    {
+      "chiban": "123-1",
+      "points": [
+        "K1",
+        "K2",
+        "K5",
+        "K6"
+      ],
+      "role": "当該",
+      "fugou": "①",
+      "closed": true,
+      "label_at": "",
+      "label_hint": "",
+      "source": "",
+      "label_text": "",
+      "auto_label": ""
+    },
+    {
+      "chiban": "123-5",
+      "points": [
+        "K6",
+        "K5",
+        "K3",
+        "K4"
+      ],
+      "role": "当該",
+      "fugou": "②",
+      "closed": true,
+      "label_at": "",
+      "label_hint": "",
+      "source": "",
+      "label_text": "",
+      "auto_label": ""
+    },
+    {
+      "chiban": "124",
+      "points": [
+        "K2",
+        "N1",
+        "N2",
+        "K3",
+        "K5"
+      ],
+      "role": "隣接",
+      "fugou": "",
+      "closed": true,
+      "label_at": "",
+      "label_hint": "",
+      "source": "",
+      "label_text": "",
+      "auto_label": ""
+    },
+    {
+      "chiban": "道路",
+      "points": [
+        "K4",
+        "K6",
+        "K1"
+      ],
+      "role": "隣接",
+      "fugou": "",
+      "closed": false,
+      "label_at": "",
+      "label_hint": "",
+      "source": "",
+      "label_text": "",
+      "auto_label": ""
+    }
+  ],
+  "controls": [
+    {
+      "name": "T-101",
+      "x": "-37650.234",
+      "y": "6250.876",
+      "kind": "公共基準点",
+      "datum": "世界",
+      "transformed": "無",
+      "sign": "金属標",
+      "note": "3級"
+    },
+    {
+      "name": "T-102",
+      "x": "-37780.112",
+      "y": "6360.554",
+      "kind": "公共基準点",
+      "datum": "世界",
+      "transformed": "無",
+      "sign": "金属標",
+      "note": "3級"
+    },
+    {
+      "name": "T-103",
+      "x": "-37690.441",
+      "y": "6390.210",
+      "kind": "公共基準点",
+      "datum": "世界",
+      "transformed": "無",
+      "sign": "金属標",
+      "note": "4級"
+    },
+    {
+      "name": "ブロック角A",
+      "x": "-37698.512",
+      "y": "6299.204",
+      "kind": "恒久的地物",
+      "datum": "世界",
+      "transformed": "無",
+      "sign": "刻印標",
+      "note": ""
+    }
+  ],
+  "file_no": 1,
+  "label_overrides": {},
+  "neighbor_sources": [],
+  "neighbor_edits": {},
+  "hige_overrides": {},
+  "dividers": []
+}

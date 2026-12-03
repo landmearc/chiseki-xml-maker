@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ 図面共通スキーマ：法務省「電子申請における土地所在図等の作成方式 詳細資料」付録 1.3.4 を基に再構成。
+ 原典では各要素に無名の単純型が個別に書かれているが、ここでは同一の制約を t_ で始まる名前付き型に
+ まとめている（要素名・出現順・出現回数・値の制約は原典と同じ）。
+-->
+<xs:schema xmlns:zmn="http://www.moj.go.jp/MINJI/tizuzumen" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.moj.go.jp/MINJI/tizuzumen" elementFormDefault="qualified" attributeFormDefault="unqualified">
+ <xs:include schemaLocation="tizuspatial.xsd"/>
+
+ <!-- ===== 共通の値制約（原典の無名型と同じ制約） ===== -->
+ <xs:simpleType name="t_座標3"><xs:restriction base="xs:decimal"><xs:fractionDigits value="3"/><xs:minInclusive value="-999999.999"/><xs:maxInclusive value="999999.999"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_正値3"><xs:restriction base="xs:decimal"><xs:fractionDigits value="3"/><xs:minInclusive value="0.001"/><xs:maxInclusive value="999999.999"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_角度3"><xs:restriction base="xs:decimal"><xs:fractionDigits value="3"/><xs:minInclusive value="0"/><xs:maxInclusive value="359.999"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_縮尺分母"><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/><xs:minInclusive value="1"/><xs:maxInclusive value="99999"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_配置位置"><xs:restriction base="xs:decimal"><xs:minInclusive value="-999999999"/><xs:maxInclusive value="999999999"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_用紙X"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="364"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_用紙Y"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="257"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_頂点数"><xs:restriction base="xs:decimal"><xs:minInclusive value="2"/><xs:maxInclusive value="999999"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_行点番号"><xs:restriction base="xs:decimal"><xs:minInclusive value="1"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_フォント"><xs:restriction base="xs:string"><xs:enumeration value="ゴシック"/><xs:enumeration value="明朝"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_基点"><xs:restriction base="xs:string">
+  <xs:enumeration value="左下"/><xs:enumeration value="中下"/><xs:enumeration value="右下"/>
+  <xs:enumeration value="左中"/><xs:enumeration value="中中"/><xs:enumeration value="右中"/>
+  <xs:enumeration value="左上"/><xs:enumeration value="中上"/><xs:enumeration value="右上"/>
+ </xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_標識"><xs:restriction base="xs:string">
+  <xs:enumeration value="石標"/><xs:enumeration value="コンクリート標"/><xs:enumeration value="金属標"/><xs:enumeration value="金属プレート標"/>
+  <xs:enumeration value="刻印標"/><xs:enumeration value="プラスチック標"/><xs:enumeration value="簡易"/><xs:enumeration value="その他"/>
+ </xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_文字数7"><xs:restriction base="xs:string"><xs:maxLength value="7"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_文字数12"><xs:restriction base="xs:string"><xs:maxLength value="12"/></xs:restriction></xs:simpleType>
+ <xs:simpleType name="t_文字数15"><xs:restriction base="xs:string"><xs:maxLength value="15"/></xs:restriction></xs:simpleType>
+
+ <!-- ===== ビュー ===== -->
+ <xs:element name="地図図形ビュー" type="zmn:地図図形ビュー"/>
+ <xs:complexType name="地図図形ビュー">
+  <xs:sequence>
+   <xs:element name="複合図形グループ参照" type="zmn:複合図形グループ参照" minOccurs="0" maxOccurs="unbounded"/>
+   <xs:element name="縮尺分母" type="zmn:t_縮尺分母"/>
+   <xs:element name="回転角" type="zmn:t_角度3"/>
+   <xs:element name="右方向の軸"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="X"/><xs:enumeration value="Y"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="配置位置X座標" type="zmn:t_配置位置"/>
+   <xs:element name="配置位置Y座標" type="zmn:t_配置位置"/>
+   <xs:element name="左下X座標" type="zmn:t_用紙X"/>
+   <xs:element name="左下Y座標" type="zmn:t_用紙Y"/>
+   <xs:element name="右上X座標" type="zmn:t_用紙X"/>
+   <xs:element name="右上Y座標" type="zmn:t_用紙Y"/>
+  </xs:sequence>
+ </xs:complexType>
+ <xs:element name="座標系ビュー" type="zmn:座標系ビュー"/>
+ <xs:complexType name="座標系ビュー">
+  <xs:sequence>
+   <xs:element name="地図参照" type="zmn:地図参照"/>
+   <xs:element name="左上X座標" type="zmn:t_用紙X"/>
+   <xs:element name="左上Y座標" type="zmn:t_用紙Y"/>
+  </xs:sequence>
+ </xs:complexType>
+ <xs:element name="求積表ビュー" type="zmn:求積表ビュー" abstract="true"/>
+ <xs:complexType name="求積表ビュー" abstract="true">
+  <xs:sequence>
+   <xs:element name="当該筆参照" type="zmn:当該筆参照"/>
+   <xs:element name="左上X座標" type="zmn:t_用紙X"/>
+   <xs:element name="左上Y座標" type="zmn:t_用紙Y"/>
+  </xs:sequence>
+ </xs:complexType>
+ <xs:element name="座標法ビュー" type="zmn:座標法ビュー" substitutionGroup="zmn:求積表ビュー"/>
+ <xs:complexType name="座標法ビュー">
+  <xs:complexContent><xs:extension base="zmn:求積表ビュー">
+   <xs:sequence>
+    <xs:element name="開始行点番号" type="zmn:t_行点番号"/>
+    <xs:element name="終了行点番号" type="zmn:t_行点番号"/>
+    <xs:element name="地積の記載の有無" type="xs:boolean" default="true"/>
+   </xs:sequence>
+  </xs:extension></xs:complexContent>
+ </xs:complexType>
+ <xs:element name="概測値表ビュー" type="zmn:概測値表ビュー" substitutionGroup="zmn:求積表ビュー"/>
+ <xs:complexType name="概測値表ビュー">
+  <xs:complexContent><xs:extension base="zmn:求積表ビュー"/></xs:complexContent>
+ </xs:complexType>
+ <xs:element name="基本三角点等ビュー" type="zmn:基本三角点等ビュー"/>
+ <xs:complexType name="基本三角点等ビュー">
+  <xs:sequence>
+   <xs:element name="基本三角点等参照" type="zmn:基本三角点等参照" maxOccurs="unbounded"/>
+   <xs:element name="左上X座標" type="zmn:t_用紙X"/>
+   <xs:element name="左上Y座標" type="zmn:t_用紙Y"/>
+  </xs:sequence>
+ </xs:complexType>
+ <xs:element name="恒久的地物ビュー" type="zmn:恒久的地物ビュー"/>
+ <xs:complexType name="恒久的地物ビュー">
+  <xs:sequence>
+   <xs:element name="恒久的地物参照" type="zmn:恒久的地物参照" maxOccurs="unbounded"/>
+   <xs:element name="左上X座標" type="zmn:t_用紙X"/>
+   <xs:element name="左上Y座標" type="zmn:t_用紙Y"/>
+  </xs:sequence>
+ </xs:complexType>
+
+ <!-- ===== 飾り ===== -->
+ <xs:complexType name="年月日">
+  <xs:sequence>
+   <xs:element name="元号"><xs:simpleType><xs:restriction base="xs:string"><xs:length value="2"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="年"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="1"/><xs:maxInclusive value="99"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="月"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="1"/><xs:maxInclusive value="12"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="日"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="1"/><xs:maxInclusive value="31"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType></xs:element>
+  </xs:sequence>
+ </xs:complexType>
+
+ <!-- ===== 図形 ===== -->
+ <xs:element name="複合図形グループ" type="zmn:複合図形グループ" abstract="true"/>
+ <xs:complexType name="複合図形グループ" abstract="true"><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+ <xs:element name="グループ図形" type="zmn:グループ図形" substitutionGroup="zmn:複合図形グループ"/>
+ <xs:complexType name="グループ図形">
+  <xs:complexContent><xs:extension base="zmn:複合図形グループ">
+   <xs:sequence><xs:element ref="zmn:図形" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+  </xs:extension></xs:complexContent>
+ </xs:complexType>
+ <xs:element name="図形" type="zmn:図形" abstract="true"/>
+ <xs:complexType name="図形" abstract="true"><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+
+ <xs:element name="点マーカ図形" type="zmn:点マーカ図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="点マーカ図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="配置点X座標" type="zmn:t_座標3"/>
+  <xs:element name="配置点Y座標" type="zmn:t_座標3"/>
+  <xs:element name="マーカ種別" type="zmn:マーカ種別"/>
+  <xs:element name="倍率" type="zmn:t_正値3"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="折線図形" type="zmn:折線図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="折線図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="線種" type="zmn:線種"/>
+  <xs:element name="頂点数" type="zmn:t_頂点数"/>
+  <xs:element name="X座標" type="zmn:t_座標3" minOccurs="2" maxOccurs="unbounded"/>
+  <xs:element name="Y座標" type="zmn:t_座標3" minOccurs="2" maxOccurs="unbounded"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="矢印線図形" type="zmn:矢印線図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="矢印線図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="始点側矢印有無フラグ" type="xs:boolean"/>
+  <xs:element name="始点側矢印配置倍率" type="zmn:t_正値3" minOccurs="0"/>
+  <xs:element name="終点側矢印有無フラグ" type="xs:boolean"/>
+  <xs:element name="終点側矢印配置倍率" type="zmn:t_正値3" minOccurs="0"/>
+  <xs:element name="頂点数" type="zmn:t_頂点数"/>
+  <xs:element name="X座標" type="zmn:t_座標3" minOccurs="2" maxOccurs="unbounded"/>
+  <xs:element name="Y座標" type="zmn:t_座標3" minOccurs="2" maxOccurs="unbounded"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="円図形" type="zmn:円図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="円図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="中心X座標" type="zmn:t_座標3"/>
+  <xs:element name="中心Y座標" type="zmn:t_座標3"/>
+  <xs:element name="半径" type="zmn:t_正値3"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="円弧図形" type="zmn:円弧図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="円弧図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="中心X座標" type="zmn:t_座標3"/>
+  <xs:element name="中心Y座標" type="zmn:t_座標3"/>
+  <xs:element name="半径" type="zmn:t_正値3"/>
+  <xs:element name="向きフラグ" type="xs:boolean"/>
+  <xs:element name="始角" type="zmn:t_角度3"/>
+  <xs:element name="終角" type="zmn:t_角度3"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="文字図形" type="zmn:文字図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="文字図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="文字フォント" type="zmn:t_フォント"/>
+  <xs:element name="文字列" type="xs:string"/>
+  <xs:element name="文字列配置基点X座標" type="zmn:t_座標3"/>
+  <xs:element name="文字列配置基点Y座標" type="zmn:t_座標3"/>
+  <xs:element name="文字高さ" type="zmn:t_正値3"/>
+  <xs:element name="文字列回転角" type="zmn:t_角度3"/>
+  <xs:element name="基点" type="zmn:t_基点"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="ハッチング図形" type="zmn:ハッチング図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="ハッチング図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="描画色"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="黒"/><xs:enumeration value="白"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:choice>
+   <xs:element name="円図形" type="zmn:円図形参照"/>
+   <xs:element name="ポリゴン図形" type="zmn:折線図形参照"/>
+  </xs:choice>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="イメージ図形" type="zmn:イメージ図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="イメージ図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="左上X座標" type="zmn:t_座標3"/>
+  <xs:element name="左上Y座標" type="zmn:t_座標3"/>
+  <xs:element name="画像情報" type="xs:base64Binary"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:element name="方位図形" type="zmn:方位図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="方位図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="配置点X座標" type="zmn:t_座標3"/>
+  <xs:element name="配置点Y座標" type="zmn:t_座標3"/>
+  <xs:element name="回転角" type="zmn:t_角度3"/>
+  <xs:element name="倍率" type="zmn:t_正値3"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <xs:group name="g_参照文字図形の配置">
+  <xs:sequence>
+   <xs:element name="文字列配置基点X座標" type="zmn:t_座標3"/>
+   <xs:element name="文字列配置基点Y座標" type="zmn:t_座標3"/>
+   <xs:element name="文字高さ" type="zmn:t_正値3"/>
+   <xs:element name="文字列回転角" type="zmn:t_角度3"/>
+   <xs:element name="基点" type="zmn:t_基点"/>
+  </xs:sequence>
+ </xs:group>
+ <xs:element name="基本三角点等文字図形" type="zmn:基本三角点等文字図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="基本三角点等文字図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="文字フォント" type="zmn:t_フォント"/>
+  <xs:element name="基本三角点等参照" type="zmn:基本三角点等参照"/>
+  <xs:group ref="zmn:g_参照文字図形の配置"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="恒久的地物文字図形" type="zmn:恒久的地物文字図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="恒久的地物文字図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="文字フォント" type="zmn:t_フォント"/>
+  <xs:element name="恒久的地物参照" type="zmn:恒久的地物参照"/>
+  <xs:group ref="zmn:g_参照文字図形の配置"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="筆界点文字図形" type="zmn:筆界点文字図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="筆界点文字図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="文字フォント" type="zmn:t_フォント"/>
+  <xs:element name="筆界点参照" type="zmn:筆界点参照"/>
+  <xs:group ref="zmn:g_参照文字図形の配置"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="点間距離文字図形" type="zmn:点間距離文字図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="点間距離文字図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="文字フォント" type="zmn:t_フォント"/>
+  <xs:element name="筆界線参照" type="zmn:筆界線参照"/>
+  <xs:group ref="zmn:g_参照文字図形の配置"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="地番文字図形" type="zmn:地番文字図形" substitutionGroup="zmn:図形"/>
+ <xs:complexType name="地番文字図形"><xs:complexContent><xs:extension base="zmn:図形"><xs:sequence>
+  <xs:element name="文字フォント" type="zmn:t_フォント"/>
+  <xs:element name="筆参照" type="zmn:筆参照"/>
+  <xs:group ref="zmn:g_参照文字図形の配置"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <!-- ===== 地図-土地 ===== -->
+ <xs:element name="地図" type="zmn:地図" substitutionGroup="zmn:複合図形グループ"/>
+ <xs:complexType name="地図"><xs:complexContent><xs:extension base="zmn:複合図形グループ"><xs:sequence>
+  <xs:choice>
+   <xs:element name="座標系" type="zmn:座標系"/>
+   <xs:element name="座標系-任意入力" type="zmn:t_文字数15"/>
+  </xs:choice>
+  <xs:element name="測量年月日" type="zmn:年月日" minOccurs="0"/>
+  <xs:element name="変換プログラム名" type="zmn:t_文字数15" minOccurs="0"/>
+  <xs:element name="変換パラメータバージョン" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="20"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element ref="zmn:空間属性"/>
+  <xs:element ref="zmn:主題属性"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="空間属性" type="zmn:空間属性"/>
+ <xs:element name="主題属性" type="zmn:主題属性"/>
+ <xs:complexType name="空間属性"><xs:sequence>
+  <xs:element ref="zmn:GM_Point" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:GM_OrientableCurve" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:GM_Surface" minOccurs="0" maxOccurs="unbounded"/>
+ </xs:sequence></xs:complexType>
+ <xs:complexType name="主題属性"><xs:sequence>
+  <xs:element ref="zmn:基本三角点等" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:恒久的地物" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:筆界点" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:筆界線" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:当該筆" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:隣接筆等" minOccurs="0" maxOccurs="unbounded"/>
+  <xs:element ref="zmn:建物" minOccurs="0"/>
+ </xs:sequence></xs:complexType>
+ <xs:element name="基本三角点等" type="zmn:基本三角点等"/>
+ <xs:element name="恒久的地物" type="zmn:恒久的地物"/>
+ <xs:element name="筆界点" type="zmn:筆界点"/>
+ <xs:element name="筆界線" type="zmn:筆界線"/>
+ <xs:element name="当該筆" type="zmn:当該筆" substitutionGroup="zmn:筆"/>
+ <xs:element name="隣接筆等" type="zmn:隣接筆等" substitutionGroup="zmn:筆"/>
+ <xs:element name="建物" type="zmn:建物" abstract="true"/>
+
+ <xs:complexType name="基本三角点等"><xs:sequence>
+  <xs:element name="名称" type="zmn:t_文字数12"/>
+  <xs:element name="形状" type="zmn:ref_GM_Point"/>
+  <xs:element name="基本三角点等種別"><xs:simpleType><xs:restriction base="xs:string">
+   <xs:enumeration value="電子基準点"/><xs:enumeration value="三角点"/><xs:enumeration value="公共基準点"/><xs:enumeration value="図根三角点"/>
+   <xs:enumeration value="図根多角点"/><xs:enumeration value="登記基準点"/><xs:enumeration value="新電子基準点"/><xs:enumeration value="補助基準点"/>
+  </xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="測地系"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="世界"/><xs:enumeration value="日本"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="座標変換"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="有"/><xs:enumeration value="無"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="標識" type="zmn:t_標識" minOccurs="0"/>
+  <xs:element name="備考" type="zmn:t_文字数7" minOccurs="0"/>
+ </xs:sequence><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+
+ <xs:complexType name="恒久的地物"><xs:sequence>
+  <xs:element name="名称" type="zmn:t_文字数12"/>
+  <xs:element name="形状" type="zmn:ref_GM_Point"/>
+  <xs:element name="標識" type="zmn:t_標識" minOccurs="0"/>
+ </xs:sequence><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+
+ <xs:complexType name="度分秒"><xs:sequence>
+  <xs:element name="度"><xs:simpleType><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/><xs:minInclusive value="0"/><xs:maxInclusive value="359"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="分"><xs:simpleType><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/><xs:minInclusive value="0"/><xs:maxInclusive value="59"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="秒"><xs:simpleType><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/><xs:minInclusive value="0"/><xs:maxInclusive value="59"/></xs:restriction></xs:simpleType></xs:element>
+ </xs:sequence></xs:complexType>
+
+ <xs:complexType name="筆界点"><xs:sequence>
+  <xs:element name="名称"><xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="10"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="形状" type="zmn:ref_GM_Point"/>
+  <xs:element name="境界標種別" type="zmn:t_標識" minOccurs="0"/>
+  <xs:element name="座標値種別" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="実測値"/><xs:enumeration value="計算"/><xs:enumeration value="その他"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="備考" type="zmn:t_文字数7" minOccurs="0"/>
+ </xs:sequence><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+
+ <xs:complexType name="筆界線"><xs:sequence>
+  <xs:element name="形状" type="zmn:ref_GM_OrientableCurve"/>
+  <xs:element name="点間距離"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999.999"/><xs:fractionDigits value="3"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="筆界線種別" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="既存"/><xs:enumeration value="新規"/></xs:restriction></xs:simpleType></xs:element>
+ </xs:sequence><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+
+ <xs:element name="筆" type="zmn:筆" abstract="true"/>
+ <xs:complexType name="筆" abstract="true"><xs:sequence>
+  <xs:choice>
+   <xs:element name="線形状" type="zmn:ref_GM_OrientableCurve" maxOccurs="unbounded"/>
+   <xs:element name="面形状" type="zmn:ref_GM_Surface"/>
+  </xs:choice>
+  <xs:element name="符号" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="4"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="地番" minOccurs="0"><xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="28"/></xs:restriction></xs:simpleType></xs:element>
+ </xs:sequence><xs:attribute name="id" type="xs:ID"/></xs:complexType>
+
+ <xs:complexType name="当該筆"><xs:complexContent><xs:extension base="zmn:筆"><xs:sequence>
+  <xs:element name="面積" minOccurs="0"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999.9999999"/><xs:fractionDigits value="7"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="地積"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999.99"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element ref="zmn:求積方法" minOccurs="0"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="求積方法" type="zmn:求積方法" abstract="true"/>
+ <xs:complexType name="隣接筆等"><xs:complexContent><xs:extension base="zmn:筆"/></xs:complexContent></xs:complexType>
+ <xs:complexType name="求積方法" abstract="true"/>
+ <xs:element name="座標法" type="zmn:座標法" substitutionGroup="zmn:求積方法"/>
+ <xs:complexType name="座標法"><xs:complexContent><xs:extension base="zmn:求積方法"><xs:sequence>
+  <xs:element name="計算方法"><xs:simpleType><xs:restriction base="xs:string">
+   <xs:enumeration value="直角座標法（横）"/><xs:enumeration value="直角座標法（縦）"/><xs:enumeration value="倍横距法"/><xs:enumeration value="倍縦距法"/>
+  </xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="倍面積"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999.999999"/><xs:fractionDigits value="6"/></xs:restriction></xs:simpleType></xs:element>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="概測法" type="zmn:概測法" substitutionGroup="zmn:求積方法"/>
+ <xs:complexType name="概測法"><xs:complexContent><xs:extension base="zmn:求積方法"><xs:sequence>
+  <xs:choice>
+   <xs:element name="登記記録上の面積-小数部7桁"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999.9999999"/><xs:fractionDigits value="7"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="登記記録上の面積-小数部2桁"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999.99"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="登記記録上の面積-小数部0桁"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999"/><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType></xs:element>
+  </xs:choice>
+  <xs:element name="合計面積"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="999999999.9999999"/><xs:fractionDigits value="7"/></xs:restriction></xs:simpleType></xs:element>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <!-- ===== 地図-建物（土地の図面では使わないが、スキーマとして保持） ===== -->
+ <xs:complexType name="建物" abstract="true"><xs:sequence>
+  <xs:element name="家屋番号" type="xs:string" minOccurs="0"/>
+  <xs:element name="主たる建物形状" type="zmn:ref_GM_Surface"/>
+  <xs:element name="附属建物形状" type="zmn:ref_GM_Surface" minOccurs="0" maxOccurs="unbounded"/>
+ </xs:sequence></xs:complexType>
+ <xs:element name="一棟の建物" type="zmn:一棟の建物" substitutionGroup="zmn:建物"/>
+ <xs:complexType name="一棟の建物"><xs:complexContent><xs:extension base="zmn:建物"><xs:sequence>
+  <xs:element name="地上地下種別"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="地上"/><xs:enumeration value="地下"/></xs:restriction></xs:simpleType></xs:element>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+ <xs:element name="区分建物" type="zmn:区分建物" substitutionGroup="zmn:建物"/>
+ <xs:complexType name="区分建物"><xs:complexContent><xs:extension base="zmn:建物"><xs:sequence>
+  <xs:element name="階"><xs:simpleType><xs:restriction base="xs:decimal"><xs:fractionDigits value="0"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="一棟の建物" type="zmn:一棟の建物"/>
+  <xs:element name="階の形状" type="zmn:ref_GM_Surface" minOccurs="0"/>
+ </xs:sequence></xs:extension></xs:complexContent></xs:complexType>
+
+ <!-- ===== 参照型 ===== -->
+ <xs:complexType name="複合図形グループ参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="地図参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="折線図形参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="円図形参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="基本三角点等参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="恒久的地物参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="筆界点参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="筆界線参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="筆参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="当該筆参照"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+
+ <!-- ===== コード ===== -->
+ <xs:simpleType name="座標系"><xs:restriction base="xs:string">
+  <xs:enumeration value="公共座標1系"/><xs:enumeration value="公共座標2系"/><xs:enumeration value="公共座標3系"/><xs:enumeration value="公共座標4系"/>
+  <xs:enumeration value="公共座標5系"/><xs:enumeration value="公共座標6系"/><xs:enumeration value="公共座標7系"/><xs:enumeration value="公共座標8系"/>
+  <xs:enumeration value="公共座標9系"/><xs:enumeration value="公共座標10系"/><xs:enumeration value="公共座標11系"/><xs:enumeration value="公共座標12系"/>
+  <xs:enumeration value="公共座標13系"/><xs:enumeration value="公共座標14系"/><xs:enumeration value="公共座標15系"/><xs:enumeration value="公共座標16系"/>
+  <xs:enumeration value="公共座標17系"/><xs:enumeration value="公共座標18系"/><xs:enumeration value="公共座標19系"/><xs:enumeration value="任意座標系"/>
+ </xs:restriction></xs:simpleType>
+ <xs:simpleType name="マーカ種別"><xs:restriction base="xs:string">
+  <xs:enumeration value="電子基準点"/><xs:enumeration value="三角点"/><xs:enumeration value="公共基準点"/><xs:enumeration value="図根三角点"/>
+  <xs:enumeration value="図根多角点"/><xs:enumeration value="登記基準点"/><xs:enumeration value="新電子基準点"/><xs:enumeration value="補助基準点"/>
+  <xs:enumeration value="筆界点"/><xs:enumeration value="恒久的地物"/>
+ </xs:restriction></xs:simpleType>
+ <xs:simpleType name="線種"><xs:restriction base="xs:string">
+  <xs:enumeration value="実線"/><xs:enumeration value="点線"/><xs:enumeration value="一点鎖線"/><xs:enumeration value="二点鎖線"/>
+ </xs:restriction></xs:simpleType>
+</xs:schema>

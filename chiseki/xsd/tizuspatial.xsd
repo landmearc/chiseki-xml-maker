@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 地図空間スキーマ：法務省「電子申請における土地所在図等の作成方式 詳細資料」付録 1.3.5 から転記 -->
+<xs:schema xmlns:zmn="http://www.moj.go.jp/MINJI/tizuzumen" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.moj.go.jp/MINJI/tizuzumen" elementFormDefault="qualified" attributeFormDefault="unqualified">
+ <xs:element name="GM_Point" type="zmn:GM_Point"/>
+ <xs:complexType name="GM_Point">
+  <xs:sequence><xs:element ref="zmn:GM_Point.position"/></xs:sequence>
+  <xs:attribute name="id" type="xs:ID"/>
+ </xs:complexType>
+ <xs:element name="GM_Point.position">
+  <xs:complexType><xs:sequence><xs:element ref="zmn:DirectPosition"/></xs:sequence></xs:complexType>
+ </xs:element>
+ <xs:element name="DirectPosition" type="zmn:DirectPosition"/>
+ <xs:complexType name="DirectPosition">
+  <xs:sequence>
+   <xs:element name="X"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="-999999.999"/><xs:maxInclusive value="999999.999"/><xs:fractionDigits value="3"/></xs:restriction></xs:simpleType></xs:element>
+   <xs:element name="Y"><xs:simpleType><xs:restriction base="xs:decimal"><xs:minInclusive value="-999999.999"/><xs:maxInclusive value="999999.999"/><xs:fractionDigits value="3"/></xs:restriction></xs:simpleType></xs:element>
+  </xs:sequence>
+ </xs:complexType>
+ <xs:element name="GM_OrientableCurve" type="zmn:GM_OrientableCurve"/>
+ <xs:complexType name="GM_OrientableCurve">
+  <xs:sequence>
+   <xs:element ref="zmn:GM_OrientablePrimitive.orientation"/>
+   <xs:element ref="zmn:GM_OrientablePrimitive.primitive"/>
+  </xs:sequence>
+  <xs:attribute name="id" type="xs:ID"/>
+ </xs:complexType>
+ <xs:element name="GM_OrientablePrimitive.orientation" type="zmn:Sign"/>
+ <xs:element name="GM_OrientablePrimitive.primitive" type="zmn:ref_GM_OrientableCurve"/>
+ <xs:element name="GM_Curve" type="zmn:GM_Curve" substitutionGroup="zmn:GM_OrientableCurve"/>
+ <xs:complexType name="GM_Curve">
+  <xs:complexContent><xs:extension base="zmn:GM_OrientableCurve">
+   <xs:sequence><xs:element ref="zmn:GM_Curve.segment"/></xs:sequence>
+  </xs:extension></xs:complexContent>
+ </xs:complexType>
+ <xs:element name="GM_Curve.segment">
+  <xs:complexType><xs:sequence><xs:element ref="zmn:GM_CurveSegment"/></xs:sequence></xs:complexType>
+ </xs:element>
+ <xs:element name="GM_CurveSegment" type="zmn:GM_CurveSegment" abstract="true"/>
+ <xs:complexType name="GM_CurveSegment" abstract="true"/>
+ <xs:element name="GM_LineString" type="zmn:GM_LineString" substitutionGroup="zmn:GM_CurveSegment"/>
+ <xs:complexType name="GM_LineString">
+  <xs:complexContent><xs:extension base="zmn:GM_CurveSegment">
+   <xs:sequence><xs:element ref="zmn:GM_LineString.controlPoint"/></xs:sequence>
+  </xs:extension></xs:complexContent>
+ </xs:complexType>
+ <xs:element name="GM_LineString.controlPoint" type="zmn:GM_PointArray"/>
+ <xs:element name="GM_PointArray" type="zmn:GM_PointArray"/>
+ <xs:complexType name="GM_PointArray">
+  <xs:sequence><xs:element name="GM_PointArray.column" type="zmn:GM_Position" maxOccurs="unbounded"/></xs:sequence>
+ </xs:complexType>
+ <xs:complexType name="GM_Position">
+  <xs:choice>
+   <xs:element ref="zmn:GM_Position.direct"/>
+   <xs:element ref="zmn:GM_Position.indirect"/>
+  </xs:choice>
+ </xs:complexType>
+ <xs:element name="GM_Position.direct" type="zmn:DirectPosition"/>
+ <xs:element name="GM_Position.indirect" type="zmn:GM_PointRef"/>
+ <xs:element name="GM_PointRef" type="zmn:GM_PointRef"/>
+ <xs:complexType name="GM_PointRef">
+  <xs:sequence><xs:element name="GM_PointRef.point" type="zmn:ref_GM_Point"/></xs:sequence>
+ </xs:complexType>
+ <xs:element name="GM_Surface" type="zmn:GM_Surface"/>
+ <xs:complexType name="GM_Surface">
+  <xs:sequence><xs:element ref="zmn:GM_Surface.patch"/></xs:sequence>
+  <xs:attribute name="id" type="xs:ID"/>
+ </xs:complexType>
+ <xs:element name="GM_Surface.patch">
+  <xs:complexType><xs:sequence><xs:element ref="zmn:GM_SurfacePatch"/></xs:sequence></xs:complexType>
+ </xs:element>
+ <xs:element name="GM_SurfacePatch" type="zmn:GM_SurfacePatch" abstract="true"/>
+ <xs:complexType name="GM_SurfacePatch" abstract="true"/>
+ <xs:element name="GM_Polygon" type="zmn:GM_Polygon" substitutionGroup="zmn:GM_SurfacePatch"/>
+ <xs:complexType name="GM_Polygon">
+  <xs:complexContent><xs:extension base="zmn:GM_SurfacePatch">
+   <xs:sequence><xs:element ref="zmn:GM_Polygon.boundary"/></xs:sequence>
+  </xs:extension></xs:complexContent>
+ </xs:complexType>
+ <xs:element name="GM_Polygon.boundary">
+  <xs:complexType><xs:sequence><xs:element ref="zmn:GM_SurfaceBoundary"/></xs:sequence></xs:complexType>
+ </xs:element>
+ <xs:element name="GM_SurfaceBoundary" type="zmn:GM_SurfaceBoundary"/>
+ <xs:complexType name="GM_SurfaceBoundary">
+  <xs:sequence>
+   <xs:element ref="zmn:GM_SurfaceBoundary.exterior"/>
+   <xs:element ref="zmn:GM_SurfaceBoundary.interior" minOccurs="0" maxOccurs="unbounded"/>
+  </xs:sequence>
+ </xs:complexType>
+ <xs:element name="GM_SurfaceBoundary.exterior">
+  <xs:complexType><xs:sequence><xs:element ref="zmn:GM_Ring"/></xs:sequence></xs:complexType>
+ </xs:element>
+ <xs:element name="GM_SurfaceBoundary.interior">
+  <xs:complexType><xs:sequence><xs:element ref="zmn:GM_Ring"/></xs:sequence></xs:complexType>
+ </xs:element>
+ <xs:element name="GM_CompositeCurve" type="zmn:GM_CompositeCurve"/>
+ <xs:complexType name="GM_CompositeCurve">
+  <xs:sequence><xs:element ref="zmn:GM_CompositeCurve.generator" maxOccurs="unbounded"/></xs:sequence>
+ </xs:complexType>
+ <xs:element name="GM_CompositeCurve.generator" type="zmn:ref_GM_OrientableCurve"/>
+ <xs:element name="GM_Ring" type="zmn:GM_Ring" substitutionGroup="zmn:GM_CompositeCurve"/>
+ <xs:complexType name="GM_Ring">
+  <xs:complexContent><xs:extension base="zmn:GM_CompositeCurve"/></xs:complexContent>
+ </xs:complexType>
+ <xs:complexType name="ref_GM_Point"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="ref_GM_OrientableCurve"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:complexType name="ref_GM_Surface"><xs:attribute name="idref" type="xs:IDREF"/></xs:complexType>
+ <xs:simpleType name="Sign">
+  <xs:restriction base="xs:string"><xs:enumeration value="+"/><xs:enumeration value="-"/></xs:restriction>
+ </xs:simpleType>
+</xs:schema>
